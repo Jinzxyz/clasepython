@@ -1,0 +1,8 @@
+def informacion (nombre ,cargo='progamador'):
+    print (f'soy {nombre},y soy {cargo}')
+informacion('Jhoswel', 'progamador')
+informacion('Jhoswel')
+
+def usuario (usuario, password, tipoUsuario='invitado'):
+    print(f'el usuario es {usuario} su contraseña es {password} y su tipo {tipoUsuario}')
+usuario('webmaster','123','admin')
