@@ -9,11 +9,11 @@
 #FLASK Y DJANGO
 #OS
 
-import mysql.conector
+import mysql.connector
 #import pymsql
 def conectar_bd():
     try:
-        conexion = mysql.conector.connect(
+        conexion = mysql.connector.connect(
             host="localhost",
             user="root",
             password="", # Reemplaza con tu contraseña

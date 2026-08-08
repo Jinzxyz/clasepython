@@ -18,7 +18,7 @@ def leer_registros():
     try:
         # Aquí se usa el cursor para ejecutar la consulta
         cursor = conexion.cursor()
-        cursor.execute("SELECT * FROM pacientes")
+        cursor.execute("SELECT * FROM paciente")
         resultados = cursor.fetchall()
         
     except mysql.connector.Error as error:
@@ -36,15 +36,15 @@ def leer_registros():
 # --- RUTA PRINCIPAL DE FLASK (Renderizado) ---
 
 @app.route('/')
-def listar_pacientes():
+def listar_paciente():
     # 1. Obtener datos de la base de datos
-    datos_pacientes = leer_registros()
+    datos_paciente = leer_registros()
     
     # 2. Renderizar la plantilla HTML, pasándole los datos
     return render_template(
         'pacientes.html', # nombre del archivos dentro de la carpeta de tempplates que se va renderizar
-        pacientes=datos_pacientes, 
-        titulo="Lista de Pacientes" # Aca se pueden declarar todas las variables fijas que necesiten
+        paciente=datos_paciente, 
+        titulo="Lista de Paciente" # Aca se pueden declarar todas las variables fijas que necesiten
     )
 
 # --- INICIO DEL SERVIDOR ---
