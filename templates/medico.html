@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titulo }} </title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px  }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px;   }
+        th, td { border: 1px solid #ddd; padding: 0px; text-align: left;   }
+        th { background-color: #f2f2f2;   }
+    </style>
+</head>
+<body>
+    <h1> {{ titulo }}  </h1>
+
+    {% if medico %}
+        <table>
+            <thead>
+                <tr>
+                    <th>id_paciente</th>
+                    <th>Ciudad</th>
+                    <th>apellido</th>
+                    <th>sexo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in medico %}
+                <tr>
+                    <td> {{ m[0] }} </td>
+                    <td> {{ m[1] }} </td>
+                    <td> {{ m[2] }} </td>
+                    <td> {{ m[3] }} </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No se encontraron registros de medicos o hubo un error de conexion.</p>
+        {% endif %}
+</body>
+</html>
